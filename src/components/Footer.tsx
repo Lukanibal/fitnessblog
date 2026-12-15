@@ -12,7 +12,7 @@ function Footer({ email, year = new Date().getFullYear() }: FooterProps) {
       borderTop: '2px solid var(--purple)',
       color: '#94a3b8',
     }}>
-      <p>&copy; {year} Get Shreddy With Me. All rights reserved by Lukan Spellweaver</p>
+      <p>&trade; {year} Get Shreddy With Me. All rights reserved by Lukan Spellweaver</p>
       <p>Contact: <a href={`mailto:${email}`} style={{ color: 'var(--blue)' }}>{email}</a></p>
     </footer>
   );
