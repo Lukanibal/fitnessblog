@@ -22,7 +22,7 @@ Having read a lot and been told by doctors that exercise helps with a varienty o
 It's supposed to help with mental health too, and I am a sufferer of depression myself.
 
 Here's the day one starting photo...  
-![flabby photo](/fitnessblog/public/photos/day-one-flab.jpg)  
+![flabby photo](/fitnessblog/photos/day-one-flab.jpg)  
 
 
 My end goals are to get buff and get healthy!  `;export{e as default};
