@@ -11,6 +11,8 @@ function HomePage()
     const [loading, setLoading] = useState<boolean>(true);
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
     const [isLight, setIsLight] = useState<boolean>(false);
+    const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
+
 
     useEffect(() => {
         getBlogPosts().then((allPosts: BlogPost[]) => {
@@ -26,6 +28,10 @@ function HomePage()
         selectedTags.some(tag => post.tags.includes(tag))
       );
 
+      const sortedPosts = [...filteredPosts].sort((a, b) => {
+        const difference = Date.parse(a.date) - Date.parse(b.date);
+        return sortOrder === 'oldest' ? difference : -difference;
+      });
 
     const toggleTag = (tag: string) => {
         setSelectedTags(prev => 
@@ -49,6 +55,19 @@ function HomePage()
             <h2>Howdy, y'all! My name is Lucas, I've been a type 1 diabetic since 1998! I recently decided to get in shape for my mental and physical health!</h2><br/>
             <h2>Below is my journey to become SHREDDED, I hope!</h2><br/>
 
+            <label>
+                Sort posts:{' '}
+                <select
+                    value={sortOrder}
+                    onChange={event => setSortOrder(
+                        event.target.value === 'oldest' ? 'oldest' : 'newest'
+                    )}
+                >
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                </select>
+            </label>
+
             <h3>Filter by Tags:</h3>
             {allTags.map(tag => (
                 <button 
@@ -67,9 +86,10 @@ function HomePage()
                     {tag}
                 </button>
             ))}
-            {filteredPosts.map(post =>(
+            {sortedPosts.map(post =>(
                 <BlogPostCard key = {post.slug} post = {post} />
             ))}
+
             <Footer email="lukan@lukan.dev" />
         </div>
         

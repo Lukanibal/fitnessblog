@@ -28,15 +28,26 @@ useEffect(() => {
   openPostAnchor();
   window.addEventListener('hashchange', openPostAnchor);
 
+ 
+
   return () => window.removeEventListener('hashchange', openPostAnchor);
 }, [post.slug]);
+
+ const formattedDate = new Date(post.date).toLocaleDateString('en-US',
+    {
+      timeZone: 'America/Los_Angeles',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    } );
+
   return (
     <article id={post.slug}>
       <h2>
       <a href={`#${encodeURIComponent(post.slug)}`}
       onClick={() => setIsExpanded(true)}>{post.title}</a>
       </h2>
-      <p>{post.date}</p>
+      <time dateTime={post.date}>{formattedDate}</time>
       
       
       <div 
