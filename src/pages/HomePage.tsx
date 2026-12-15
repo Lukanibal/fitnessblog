@@ -3,6 +3,7 @@ import {useEffect, useState} from 'react';
 import {getBlogPosts} from '../lib/blog';
 import type {BlogPost} from '../types/blog';
 import BlogPostCard from '../components/BlogPostCard';
+import Footer from '../components/Footer';
 
 function HomePage()
 {
@@ -61,8 +62,11 @@ function HomePage()
             {filteredPosts.map(post =>(
                 <BlogPostCard key = {post.slug} post = {post} />
             ))}
+            <Footer email="lukan@lukan.dev" />
         </div>
+        
     );
 }
 
 export default HomePage;
+
