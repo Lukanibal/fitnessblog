@@ -9,7 +9,8 @@ function HomePage()
 {
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
-      const [selectedTags, setSelectedTags] = useState<string[]>([]);
+    const [selectedTags, setSelectedTags] = useState<string[]>([]);
+    const [isLight, setIsLight] = useState<boolean>(false);
 
     useEffect(() => {
         getBlogPosts().then((allPosts: BlogPost[]) => {
@@ -40,8 +41,15 @@ function HomePage()
     }
 
     return (
-        <div>
+        <div className="blog-page" data-theme={isLight ? 'light' : 'dark'}>
+            <button onClick={() => setIsLight(previous => !previous)}>
+                Switch to {isLight ? 'dark' : 'light'} mode?
+            </button>
             <h1>Get Shreddy With Me</h1>
+            <h2>Howdy, y'all! My name is Lucas, I've been a type 1 diabetic since 1998! I recently decided to get in shape for my mental and physical health!</h2><br/>
+            <h2>Below is my journey to become SHREDDED, I hope!</h2><br/>
+
+            <h3>Filter by Tags:</h3>
             {allTags.map(tag => (
                 <button 
                     key={tag} 

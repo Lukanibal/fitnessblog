@@ -6,11 +6,11 @@
 }
 
 :root {
-  --purple: #7c3aed;
-  --blue: #0ea5e9;
-  --dark: #0f172a;
-  --light: #f8fafc;
-  --gray: #64748b;
+  --purple: #BD93F9;
+  --blue: #8BE9FD;
+  --dark: #282A36;
+  --light: #44475A;
+  --gray: #6272A4;
 }
 
 body {
@@ -35,7 +35,7 @@ h1 {
 }
 
 article {
-  background: #1e293b;
+  background: #282A36;
   border: 2px solid var(--purple);
   border-radius: 12px;
   padding: 1.5rem;
@@ -107,4 +107,26 @@ article div img {
   height: auto;
   border-radius: 8px;
   margin: 1rem 0;
+}
+
+body:has(.blog-page[data-theme='light']) {
+  background: #FFFBEB;
+}
+
+.blog-page[data-theme='light'] {
+  color: 	#1F1F1F;
+  --purple: #644AC9;
+  --blue: #036A96;
+  --dark: #282A36;
+  --light: #CFCFDE;
+  --gray: #6C664B;
+}
+
+.blog-page[data-theme='light'] article {
+  background: #ffffff;
+}
+
+.blog-page[data-theme='light'] article p,
+.blog-page[data-theme='light'] article div {
+  color:	#1F1F1F;
 }
