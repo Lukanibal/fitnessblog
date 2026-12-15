@@ -6,7 +6,7 @@ interface BlogPostProps {
   truncateLength?: number;
 }
 
-function BlogPostCard({ post, truncateLength = 169 }: BlogPostProps) {
+function BlogPostCard({ post, truncateLength = 100 }: BlogPostProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const preview = isExpanded 
