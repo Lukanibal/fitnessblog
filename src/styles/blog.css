@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --purple: #7c3aed;
+  --blue: #0ea5e9;
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --gray: #64748b;
+}
+
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+article {
+  background: #1e293b;
+  border: 2px solid var(--purple);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+article:hover {
+  border-color: var(--blue);
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+  transform: translateY(-2px);
+}
+
+h2 {
+  color: var(--purple);
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+article p {
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+article div {
+  color: #a1aec6;
+  margin: 1rem 0;
+  cursor: pointer;
+}
+
+article div:hover {
+  color: var(--blue);
+}
+
+article div h1,
+article div h2,
+article div h3 {
+  color: var(--purple);
+  margin: 1rem 0 0.5rem 0;
+}
+
+article div p {
+  margin-bottom: 1rem;
+}
+
+article div a {
+  color: var(--blue);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+article div a:hover {
+  border-bottom-color: var(--blue);
+}
+
+article div strong,
+article div b {
+  font-weight: 700 !important;
+}
+
+article div em,
+article div i {
+  font-style: italic !important;
+}
