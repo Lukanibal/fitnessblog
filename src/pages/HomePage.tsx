@@ -74,11 +74,13 @@ function HomePage()
             <h2>Howdy, y'all! My name is Lucas, I've been a type 1 diabetic since 1998! I recently decided to get in shape for my mental and physical health!</h2><br/>
             <h2>Below is my journey to become SHREDDED, I hope!</h2><br/>
 
-            <h2>Recent workouts</h2>
-            {workoutError && <p>{workoutError}</p>}
-            {workouts.map((workout, index) => (
-                <WorkoutCard key={index} workout={workout} />
-            ))}
+            <details>
+                <summary>Recent workouts</summary>
+                {workoutError && <p>{workoutError}</p>}
+                {workouts.map((workout, index) => (
+                    <WorkoutCard key={index} workout={workout} />
+                ))}
+            </details>
 
             <label>
                 Sort posts:{' '}
