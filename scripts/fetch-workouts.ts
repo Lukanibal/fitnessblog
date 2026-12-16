@@ -1,3 +1,6 @@
+import { isHevyWorkout} from './validate-hevy.ts';
+import { convertWorkout } from './convert-workout.ts';
+
 const apiKey = process.env.HEVY_API_KEY;
 
 if (!apiKey) {
@@ -23,4 +26,9 @@ if (
     throw new Error('Hevy returned an unexpected response');
 }
 
-console.log(`Received ${data.workouts.length} workouts on this page.`);
+if (!data.workouts.every(isHevyWorkout)) {
+    throw new Error('Hevy returned an unexpected workout');
+}
+
+const workouts = data.workouts.map(convertWorkout);
+console.log(`Converted ${workouts.length} workouts.`);

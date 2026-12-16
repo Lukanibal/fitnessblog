@@ -5,8 +5,8 @@ interface Workout {
 }
 
 interface WorkoutSet {
-    reps: number;
-    weight: number;
+    reps: number | null;
+    weight: number | null;
 }
 
 interface Exercise {

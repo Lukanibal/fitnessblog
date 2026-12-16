@@ -5,15 +5,25 @@ interface WorkoutCardProps {
 }
 
 function WorkoutCard({ workout}: WorkoutCardProps) {
+    const formatDate = (date: string) => new Date(date).toLocaleString('en-US', {
+    timeZone: 'America/Los_Angeles',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+});
+
 return (
     <article>
-        <p>{workout.startTime} - {workout.endTime}</p>
+        <p>{formatDate(workout.startTime)} – {formatDate(workout.endTime)}</p>
         {workout.exercises.map((exercise, index) => (
             <div key={index}>
                 <h3>{exercise.name}</h3>
                 <ul>
                     {exercise.sets.map((set, setIndex) => (
-                        <li key={setIndex}>{set.reps} reps @ {set.weight} lbs</li>
+                        <li key={setIndex}>
+                            {set.reps === null ? 'Reps not recorded' : `${set.reps} reps`}
+                            {' — '}
+                            {set.weight === null ? 'Weight not recorded' : `${set.weight} lbs`}
+                        </li>
                     ))}
                 </ul>
             </div>
