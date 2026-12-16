@@ -1,14 +1,23 @@
-name: Test Hevy connection
+name: Build and deploy blog
 
 on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 jobs:
-  test:
+  deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -16,7 +25,17 @@ jobs:
         with:
           node-version: 24
 
-      - name: Connect to Hevy
+      - run: npm ci
+
+      - name: Fetch workouts
         run: node scripts/fetch-workouts.ts
         env:
           HEVY_API_KEY: ${{ secrets.HEVY_API_KEY }}
+
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
