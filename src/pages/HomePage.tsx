@@ -77,9 +77,11 @@ function HomePage()
             <details>
                 <summary>Recent workouts</summary>
                 {workoutError && <p>{workoutError}</p>}
+                <div className="workout-list" role="region" aria-label="Recent Workouts" tabIndex={0}>
                 {workouts.map((workout, index) => (
                     <WorkoutCard key={index} workout={workout} />
                 ))}
+                </div>
             </details>
 
             <label>

@@ -143,3 +143,14 @@ body:has(.blog-page[data-theme='light']) {
 article div {
   text-align: left;
 }
+
+.workout-list {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    align-items: flex-start;
+}
+
+.workout-list > article {
+    flex: 0 0 min(20rem, 85%);
+}
