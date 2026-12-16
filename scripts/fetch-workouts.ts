@@ -12,4 +12,15 @@ if(!workoutsResponse.ok) {
     throw new Error(`That's Hevy dude, the request failed!: ${workoutsResponse.status}`);
 }
 
-console.log('Connected to Hevy!');
+const data: unknown = await workoutsResponse.json();
+
+if (
+    typeof data !== 'object' ||
+    data === null ||
+    !('workouts' in data) ||
+    !Array.isArray(data.workouts)
+) {
+    throw new Error('Hevy returned an unexpected response');
+}
+
+console.log(`Received ${data.workouts.length} workouts on this page.`);
