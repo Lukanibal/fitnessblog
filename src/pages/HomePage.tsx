@@ -4,6 +4,8 @@ import {getBlogPosts} from '../lib/blog';
 import type {BlogPost} from '../types/blog';
 import BlogPostCard from '../components/BlogPostCard';
 import Footer from '../components/Footer';
+import WorkoutCard from '../components/WorkoutCard';
+import { workout } from '../workouts/sample';
 
 function HomePage()
 {
@@ -55,6 +57,8 @@ function HomePage()
             <h2>Howdy, y'all! My name is Lucas, I've been a type 1 diabetic since 1998! I recently decided to get in shape for my mental and physical health!</h2><br/>
             <h2>Below is my journey to become SHREDDED, I hope!</h2><br/>
 
+            <WorkoutCard workout={workout} />
+
             <label>
                 Sort posts:{' '}
                 <select
@@ -75,8 +79,8 @@ function HomePage()
                     onClick={() => toggleTag(tag)}
                     style={{ 
                         marginRight: '0.5rem', 
-                        backgroundColor: selectedTags.includes(tag) ? '#0ea5e9' : '#1e293b', 
-                        color: '#e2e8f0', 
+                        backgroundColor: selectedTags.includes(tag) ? 'var(--blue)' : 'var(--light)', 
+                        color: 'var(--text)',
                         border: 'none', 
                         padding: '0.5rem 1rem', 
                         borderRadius: '4px',
