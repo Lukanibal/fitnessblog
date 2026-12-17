@@ -12,7 +12,6 @@ interface WorkoutSet {
 interface Exercise {
     name: string;
     sets: WorkoutSet[];
-    hevyExerciseId?: string;
 }
 
 export type { Workout, WorkoutSet, Exercise};

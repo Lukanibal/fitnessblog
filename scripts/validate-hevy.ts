@@ -32,10 +32,6 @@ export function isHevyExercise(value: unknown): value is HevyExercise {
         return false;
     }
 
-    if ('exercise_template_id' in value && typeof value.exercise_template_id !== 'string') {
-    return false;
-}
-
     return value.sets.every(isHevySet);
 }
 

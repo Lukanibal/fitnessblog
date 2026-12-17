@@ -13,7 +13,6 @@ export function convertExercise(exercise: HevyExercise): Exercise {
     return {
         name: exercise.title,
         sets: exercise.sets.map(convertSet),
-        hevyExerciseId: exercise.exercise_template_id,
     };
 }
 

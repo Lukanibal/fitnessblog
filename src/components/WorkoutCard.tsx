@@ -1,5 +1,4 @@
 import type { Workout } from '../types/workout';
-import ExerciseDialog from './ExerciseDialog';
 
 interface WorkoutCardProps {
     workout: Workout;
@@ -15,25 +14,20 @@ function WorkoutCard({ workout}: WorkoutCardProps) {
 return (
     <article>
         <p>{formatDate(workout.startTime)} – {formatDate(workout.endTime)}</p>
-        {workout.exercises.map((exercise, index) => {
-            
-
-            return (
-                <div key={index}>
-                    <h3>{exercise.name}</h3>
-                    <ExerciseDialog exerciseName={exercise.name} />
-                    <ul>
-                        {exercise.sets.map((set, setIndex) => (
-                            <li key={setIndex}>
-                                {set.reps === null ? 'Reps not recorded' : `${set.reps} reps`}
-                                {' — '}
-                                {set.weight === null ? 'Weight not recorded' : `${set.weight} lbs`}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            );
-        })}
+        {workout.exercises.map((exercise, index) => (
+            <div key={index}>
+                <h3>{exercise.name}</h3>
+                <ul>
+                    {exercise.sets.map((set, setIndex) => (
+                        <li key={setIndex}>
+                            {set.reps === null ? 'Reps not recorded' : `${set.reps} reps`}
+                            {' — '}
+                            {set.weight === null ? 'Weight not recorded' : `${set.weight} lbs`}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))}
     </article>
 );
 }
